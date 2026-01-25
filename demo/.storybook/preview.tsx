@@ -1,5 +1,13 @@
 import type { Preview } from '@storybook/react-vite'
-import { colorThemes, typographyThemes } from '../stories/themes'
+import lightTheme from '../stories/themes/light-theme.css'
+import darkTheme from '../stories/themes/dark-theme.css'
+import typographyTheme from '../stories/themes/typography-theme.css'
+import { themeSwitch } from '../stories/themes/prefered-color-switch.css'
+
+export const colorThemes: Record<string, string> = {
+    light: lightTheme,
+    dark: darkTheme,
+}
 
 const preview: Preview = {
   parameters: {
@@ -18,7 +26,7 @@ const preview: Preview = {
         title: 'Theme',
         icon: 'circlehollow',
         // Array of plain string values or MenuItem shape (see below)
-        items: ['light', 'dark'],
+        items: ['user-preference', 'light', 'dark'],
         // Change title based on selected value
         dynamicTitle: true,
       },
@@ -26,10 +34,10 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const selectedTheme = context.globals.theme || 'light';
-      const theme = colorThemes[selectedTheme];
+      const selectedTheme = context.globals.theme || 'user-preference';
+      const theme = selectedTheme === 'user-preference' ? themeSwitch : colorThemes[selectedTheme];
 
-      return (<div className={[theme, typographyThemes.default].join(' ')}>
+      return (<div className={[theme, typographyTheme].join(' ')}>
         <Story />
       </div>);
     },

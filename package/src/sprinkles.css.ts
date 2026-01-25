@@ -1,14 +1,14 @@
 import { createSprinkles, defineProperties } from '@vanilla-extract/sprinkles'
 import type { Breakpoint } from '@properties/breakpoints.property'
-import { breakpoints } from '@properties/breakpoints.property'
 import { vars } from './vars.css'
+import { screenSizeQuery } from '@properties/media-queries.property'
 
 interface ResponsiveConditions {
   /** Breakpoints and their corresponding media queries */
   conditions: {
     [K in Breakpoint]: {
       /** The media query */
-      '@media': string
+      '@media'?: string
     }
   }
   /** The default condition */
@@ -22,29 +22,27 @@ interface ResponsiveConditions {
  */
 export const responsiveConditions: ResponsiveConditions = {
   conditions: {
-    xs: {
-      '@media': `screen and (min-width: ${breakpoints.xs})`,
-    },
+    xs: {},
     sm: {
-      '@media': `screen and (min-width: ${breakpoints.sm})`,
+      '@media': screenSizeQuery.sm,
     },
     md: {
-      '@media': `screen and (min-width: ${breakpoints.md})`,
+      '@media': screenSizeQuery.md,
     },
     lg: {
-      '@media': `screen and (min-width: ${breakpoints.lg})`,
+      '@media': screenSizeQuery.lg,
     },
     xl: {
-      '@media': `screen and (min-width: ${breakpoints.xl})`,
+      '@media': screenSizeQuery.xl,
     },
     '2xl': {
-      '@media': `screen and (min-width: ${breakpoints['2xl']})`,
+      '@media': screenSizeQuery['2xl'],
     },
     '3xl': {
-      '@media': `screen and (min-width: ${breakpoints['3xl']})`,
+      '@media': screenSizeQuery['3xl'],
     },
   },
-  defaultCondition: 'xs',
+  defaultCondition: 'xs' as const,
   responsiveArray: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'],
 }
 

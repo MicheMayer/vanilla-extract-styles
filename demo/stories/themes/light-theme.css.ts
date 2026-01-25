@@ -39,6 +39,10 @@ export const colorProperties = {
   warningDefault: colors.sun100,
   warningLight: colors.sun060,
   warningDark: colors.sun140,
+
+  shadowsDefault: colors.spacegray100,
+  shadowsLight: colors.spacegray080,
+  shadowsDark: colors.spacegray120,
 } satisfies ColorContract;
 
 export default themes.colors.createTheme(

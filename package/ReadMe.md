@@ -29,12 +29,13 @@ Import `sprinkles` and `vars` from the package to use the styles.
 ```
 
 ### Use global css reset
-Import `global/reset.css` in your root source file to apply a css reset.
+Setup a file `global.css.ts` in your source directory.
+Import `global.css.ts` in your root source file to apply a css reset.
 This reset file is designed to be as little opinionated as possible.
 
-`index.ts`:
+`global.css.ts`:
 ```typescript
-import '@michemayer/vanilla-extract-styles/global/reset.css'
+import '@michemayer/vanilla-extract-styles/global/reset.css.js'
 
 // rest of your implementation
 ```

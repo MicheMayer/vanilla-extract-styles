@@ -26,6 +26,12 @@ export default {
     format: 'es',
     dir: outDir,
     exports: 'named',
+    chunkFileNames: (chunkInfo) => {
+      if (chunkInfo.name.endsWith('.css')) {
+        return '[name].[hash].css.js'
+      }
+      return '[name].[hash].js'
+    },
   },
   external: [
     '@vanilla-extract/css',

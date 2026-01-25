@@ -1,6 +1,6 @@
 import type { StyleRule } from '@vanilla-extract/css'
 import type { Breakpoint } from '@properties/breakpoints.property'
-import { mediaQueries } from '@properties/media-queries.property'
+import { screenSizeQuery } from '@properties/media-queries.property'
 import { fontSizes, type FontSizeContract } from '@contracts/font-size.contract.css'
 
 type CSSProps = Omit<StyleRule, '@media' | '@supports'>
@@ -13,10 +13,10 @@ type ResponsiveStyle = Partial<Record<Breakpoint, CSSProps>>
  * @returns The media query for the given breakpoint
  */
 const makeMediaQuery =
-  (breakpoint: Breakpoint) => (styles?: CSSProps) =>
+  (breakpoint: Exclude<Breakpoint, 'xs'>) => (styles?: CSSProps) =>
     !styles || Object.keys(styles).length === 0
       ? {}
-      : { [mediaQueries[breakpoint]]: styles }
+      : { [screenSizeQuery[breakpoint]]: styles }
 
 /**
  * Helper to generate responsive styles to be used within vanilla-extracts

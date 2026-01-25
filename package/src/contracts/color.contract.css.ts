@@ -25,6 +25,10 @@ const properties = {
   warningDefault: '',
   warningLight: '',
   warningDark: '',
+
+  shadowsDefault: '',
+  shadowsLight: '',
+  shadowsDark: '',
 }
 
 /** Theme contract */
