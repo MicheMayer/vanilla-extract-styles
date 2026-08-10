@@ -19,6 +19,6 @@
   },
   "scripts": {
     "build": "rollup --config package/rollup.config.mjs",
-    "publish": "cd package && npm publish"
+    "publish": "npm run build && npm publish --workspace package"
   }
 }
