@@ -35,7 +35,7 @@ This reset file is designed to be as little opinionated as possible.
 
 `global.css.ts`:
 ```typescript
-import '@michemayer/vanilla-extract-styles/global/reset.css.js'
+import '@michemayer/vanilla-extract-styles/global/reset.css'
 
 // rest of your implementation
 ```

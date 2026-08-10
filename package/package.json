@@ -1,6 +1,6 @@
 {
   "name": "@michemayer/vanilla-extract-styles",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "description": "Basic styling for web components utilizing vanilla-extract",
   "author": {
     "name": "Miche Mayer",
@@ -13,7 +13,12 @@
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
-  "keywords": [],
+  "keywords": [
+    "vanilla-extract",
+    "web-components",
+    "css-in-js",
+    "styling"
+  ],
   "license": "ISC",
   "exports": {
     ".": {
@@ -21,12 +26,12 @@
       "default": "./dist/index.js"
     },
     "./contracts/*": {
-      "types": "./dist/dts/contracts/*",
-      "default": "./dist/contracts/*"
+      "types": "./dist/dts/contracts/*.css.d.ts",
+      "default": "./dist/contracts/*.css.js"
     },
     "./global/*": {
-      "types": "./dist/dts/global/*",
-      "default": "./dist/global/*"
+      "types": "./dist/dts/global/*.css.d.ts",
+      "default": "./dist/global/*.css.js"
     }
   },
   "files": [

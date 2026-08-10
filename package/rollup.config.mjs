@@ -37,6 +37,7 @@ export default {
     '@vanilla-extract/css',
     '@vanilla-extract/recipes',
     '@vanilla-extract/sprinkles',
+    'polished'
   ],
   plugins: [
     distDelete({ targets: outDir }),
