@@ -108,6 +108,12 @@ export const responsiveProperties = defineProperties({
     paddingTop: vars.spaces,
     /** Positioning of an element. Can be set responsively. */
     position: ['absolute', 'relative', 'fixed'],
+    /** Position inset of an element. Can be set responsively. */
+    inset: {
+      auto: 'auto',
+      stretch: '0',
+      center: '0 auto'
+    },
     /** Text alignment. Can be set responsively. */
     textAlign: ['left', 'center', 'right', 'justify'],
     /** Specifies how an <img> or <video> should be resized to fit its container */
