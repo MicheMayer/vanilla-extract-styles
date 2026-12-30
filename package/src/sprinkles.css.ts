@@ -153,7 +153,7 @@ export const responsiveProperties = defineProperties({
 })
 
 /** "Hoverable" properties provided to the "sprinkles"-utility function */
-const hoverableProperties = defineProperties({
+const defineHoverableProperties = <Colors extends Record<string, string>>(colors: Colors) => defineProperties({
   conditions: {
     default: {},
     hover: { selector: '&:hover' },
@@ -161,9 +161,9 @@ const hoverableProperties = defineProperties({
   defaultCondition: 'default',
   properties: {
     /** Text color of an element (can be set hoverable) */
-    color: vars.colors,
+    color: colors,
     /** Background color of an element (can be set hoverable) */
-    backgroundColor: vars.colors,
+    backgroundColor: colors,
     /** Box shadow of an element (can be set hoverable) */
     boxShadow: vars.shadows,
     /** Text decoration of an element (can be set hoverable) */
@@ -181,11 +181,14 @@ const remainingProperties = defineProperties({
   },
 })
 
-/**
- * Sprinkles function to be further processed in the sprinkles()-utility
- */
-export const sprinkles = createSprinkles(
-  hoverableProperties,
+// Preserve the configured color map in the emitted declaration instead of expanding the preset.
+type PropertySets = [
+  ReturnType<typeof defineHoverableProperties<typeof vars.colors>>,
+  typeof responsiveProperties,
+  typeof remainingProperties,
+]
+export const sprinkles: ReturnType<typeof createSprinkles<PropertySets>> = createSprinkles(
+  defineHoverableProperties(vars.colors),
   responsiveProperties,
   remainingProperties
 )

@@ -40,26 +40,69 @@ import '@michemayer/vanilla-extract-styles/global/reset.css'
 // rest of your implementation
 ```
 
-### Set a color theme
-Set a color theme by creating a color palette using the provided utility function.
+### Customize the color contract (optional)
+The default color contract works without any configuration. To change the **names** that
+`vars.colors`, `sprinkles`, `ColorContract`, and the color theme helpers accept, create
+a plain module in your app:
 
-`index.ts`:
 ```typescript
-import { themes, utils } from '@michemayer/vanilla-extract-styles'
+// styles.config.ts
+export const colorTokens = {
+  brandAccent: null,
+  onBrand: null,
+} satisfies Record<string, null>
+```
+
+For Vite, install `vite` and `@vanilla-extract/vite-plugin`, then use the package's
+plugin instead of adding `vanillaExtractPlugin` separately:
+
+```sh
+npm install -D vite @vanilla-extract/vite-plugin
+```
+
+```typescript
+// vite.config.ts
+import { defineConfig } from 'vite'
+import { vanillaExtractStyles } from '@michemayer/vanilla-extract-styles/vite'
+import * as config from './styles.config'
+
+export default defineConfig({
+  plugins: [
+    vanillaExtractStyles({ config }),
+  ],
+})
+```
+
+### Assign values to the color contract
+The config defines names only; it does not assign global values. Create a theme with
+a value for every configured name and apply its class to an element:
+
+`color-theme.css.ts`:
+```typescript
+import { themes } from '@michemayer/vanilla-extract-styles'
 import type { ColorContract } from '@michemayer/vanilla-extract-styles'
 
-export const colors = {
-  ...utils.colors.createTintAndShades({ baseline: '#1a1a18', name: 'spacegray' }),
-} as const
-
-export const colorProperties = {
-  // ...
-  textDefault: colors.spacegray100,
-  textLight: colors.spacegray080,
-  textDark: colors.spacegray120,
-  //...
-} satisfies ColorContract;
+export const colorTheme = themes.colors.createTheme({
+  brandAccent: '#6750a4',
+  onBrand: '#ffffff',
+} satisfies ColorContract)
 ```
+
+### Set a shadow color
+Shadow sizes stay the same across themes. Shadows use `currentColor` by default, and
+no particular color token is required. To use a configured `ThemeColor` instead, opt
+in with a separate shadow theme:
+
+`shadow-theme.css.ts`:
+```typescript
+import { themes } from '@michemayer/vanilla-extract-styles'
+
+export const shadowTheme = themes.shadows.createTheme({ color: 'brandAccent' })
+```
+
+Apply `shadowTheme` on the same element as the color theme, or on an element inside
+it, so the selected token is available. The class works with `vars.shadows` and the
+Sprinkles `boxShadow` property.
 
 ### Set a typography theme
 Typography is handled in a separate theme.

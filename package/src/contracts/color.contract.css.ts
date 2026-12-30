@@ -1,41 +1,14 @@
 import { createThemeContract } from '@vanilla-extract/css'
-
-/** Default values of color contract */
-const properties = {
-  primaryOneDefault: '',
-  primaryOneLight: '',
-  primaryOneDark: '',
-
-  secondaryDefault: '',
-  secondaryLight: '',
-  secondaryDark: '',
-
-  textDefault: '',
-  textLight: '',
-  textDark: '',
-
-  dangerDefault: '',
-  dangerLight: '',
-  dangerDark: '',
-
-  successDefault: '',
-  successLight: '',
-  successDark: '',
-
-  warningDefault: '',
-  warningLight: '',
-  warningDark: '',
-
-  shadowsDefault: '',
-  shadowsLight: '',
-  shadowsDark: '',
-}
-
-/** Theme contract */
-export type ColorContract = typeof properties
+import { colorTokens } from '@michemayer/vanilla-extract-styles/config'
+import type { StylesConfiguration } from '../types/configuration'
 
 /** Theme specific color */
-export type ThemeColor = keyof typeof colorContract
+type ConfiguredColors = StylesConfiguration extends { colorTokens: infer Tokens }
+  ? Tokens
+  : typeof colorTokens
+export type ThemeColor = Extract<keyof ConfiguredColors, string>
+
+export type ColorContract = Record<ThemeColor, string>
 
 type InferColorGroup<T extends string> = T extends `${infer Prefix}Default`
   ? Prefix
@@ -44,4 +17,5 @@ type InferColorGroup<T extends string> = T extends `${infer Prefix}Default`
 export type ColorGroup = InferColorGroup<ThemeColor>
 
 /** Color contract, to be able to use theme specific colors */
-export const colorContract = createThemeContract(properties)
+export const colorContract: ReturnType<typeof createThemeContract<ColorContract>> =
+  createThemeContract(colorTokens)

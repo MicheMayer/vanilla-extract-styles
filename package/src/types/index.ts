@@ -13,6 +13,7 @@ export type * from '@properties/spaces.property'
 /** contract types */
 export type * from '@contracts/color.contract.css'
 export type * from '@contracts/font-size.contract.css'
+export type * from '@contracts/shadow.contract.css'
 export type * from '@contracts/typography.contract.css'
 
 /** utils types */

@@ -7,42 +7,38 @@ import type { ColorContract } from '@michemayer/vanilla-extract-styles'
  * For simplicity and maintainability, only a subset is used within the theme.
  */
 export const colors = {
-  ...utils.colors.createTintAndShades({ baseline: '#1a1a18', name: 'spacegray' }),
-  ...utils.colors.createTintAndShades({ baseline: '#eaeaef', name: 'ivory' }),
-  ...utils.colors.createTintAndShades({ baseline: '#9e2a2f', name: 'rust' }),
-  ...utils.colors.createTintAndShades({ baseline: '#b4cdb4', name: 'sage' }),
-  ...utils.colors.createTintAndShades({ baseline: '#ffac00', name: 'sun' }),
-  ...utils.colors.createTintAndShades({ baseline: '#00aaff', name: 'ocean' }),
+  ...utils.colors.createLightnessScale({ baseline: '#1a1a18', name: 'spacegray' }),
+  ...utils.colors.createLightnessScale({ baseline: '#eaeaef', name: 'ivory' }),
+  ...utils.colors.createLightnessScale({ baseline: '#9e2a2f', name: 'rust' }),
+  ...utils.colors.createLightnessScale({ baseline: '#b4cdb4', name: 'sage' }),
+  ...utils.colors.createLightnessScale({ baseline: '#ffac00', name: 'sun' }),
+  ...utils.colors.createLightnessScale({ baseline: '#00aaff', name: 'ocean' }),
 } as const
 
 export const colorProperties = {
-  primaryOneDefault: colors.spacegray100,
-  primaryOneLight: colors.spacegray080,
-  primaryOneDark: colors.spacegray120,
+  primaryOneDefault: colors.spacegray010,
+  primaryOneLight: colors.spacegray030,
+  primaryOneDark: colors.spacegray000,
 
-  secondaryDefault: colors.ocean140,
-  secondaryLight: colors.ocean100,
-  secondaryDark: colors.ocean120,
+  secondaryDefault: colors.ocean030,
+  secondaryLight: colors.ocean050,
+  secondaryDark: colors.ocean040,
 
-  textDefault: colors.ivory100,
-  textLight: colors.ivory090,
-  textDark: colors.ivory140,
+  textDefault: colors.ivory090,
+  textLight: colors.ivory100,
+  textDark: colors.ivory060,
 
-  dangerDefault: colors.rust100,
+  dangerDefault: colors.rust040,
   dangerLight: colors.rust060,
-  dangerDark: colors.rust140,
+  dangerDark: colors.rust020,
 
-  successDefault: colors.sage130,
-  successLight: colors.sage060,
-  successDark: colors.sage140,
+  successDefault: colors.sage050,
+  successLight: colors.sage090,
+  successDark: colors.sage050,
 
-  warningDefault: colors.sun100,
-  warningLight: colors.sun060,
-  warningDark: colors.sun140,
-
-  shadowsDefault: colors.spacegray100,
-  shadowsLight: colors.spacegray080,
-  shadowsDark: colors.spacegray120,
+  warningDefault: colors.sun050,
+  warningLight: colors.sun070,
+  warningDark: colors.sun030,
 } satisfies ColorContract;
 
 export default themes.colors.createTheme(

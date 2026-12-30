@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "./color-contract.types.ts",
+    "../stories/themes/*.css.ts"
+  ]
+}

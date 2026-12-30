@@ -1,0 +1,21 @@
+// These names replace the package's theme colors; common colors are still available.
+export const colorTokens = {
+  primaryOneDefault: null,
+  primaryOneLight: null,
+  primaryOneDark: null,
+  secondaryDefault: null,
+  secondaryLight: null,
+  secondaryDark: null,
+  textDefault: null,
+  textLight: null,
+  textDark: null,
+  dangerDefault: null,
+  dangerLight: null,
+  dangerDark: null,
+  successDefault: null,
+  successLight: null,
+  successDark: null,
+  warningDefault: null,
+  warningLight: null,
+  warningDark: null,
+} satisfies Record<string, null>

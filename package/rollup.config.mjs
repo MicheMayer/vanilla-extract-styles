@@ -9,10 +9,13 @@ import tscAlias from 'rollup-plugin-tsc-alias';
 var outDir = path.resolve(import.meta.dirname, 'dist');
 var tsconfigFile = path.resolve(import.meta.dirname, './tsconfig.json');
 
-export default {
+export default [{
   input: Object.fromEntries(
     globSync([
       `${import.meta.dirname}/src/index.ts`,
+      `${import.meta.dirname}/src/config.ts`,
+      // A .css.js chunk cannot export the color utility functions to application code.
+      `${import.meta.dirname}/src/utils/color.utils.ts`,
       `${import.meta.dirname}/src/**/*.css.ts`,
     ]).map((file) => [
       path.relative(
@@ -34,6 +37,7 @@ export default {
     },
   },
   external: [
+    '@michemayer/vanilla-extract-styles/config',
     '@vanilla-extract/css',
     '@vanilla-extract/recipes',
     '@vanilla-extract/sprinkles',
@@ -50,4 +54,26 @@ export default {
       outDir: `${outDir}/dts`,
     }),
   ],
-}
+}, {
+  input: {
+    vite: path.resolve(import.meta.dirname, 'src/vite.ts'),
+    'default-config': path.resolve(import.meta.dirname, 'src/config.ts'),
+  },
+  output: {
+    format: 'cjs',
+    dir: outDir,
+    entryFileNames: '[name].cjs',
+    exports: 'named',
+  },
+  external: ['@vanilla-extract/vite-plugin', 'node:fs', 'node:path'],
+  plugins: [
+    typescript({
+      tsconfig: tsconfigFile,
+      compilerOptions: {
+        declaration: false,
+        declarationDir: undefined,
+        emitDeclarationOnly: false,
+      },
+    }),
+  ],
+}]

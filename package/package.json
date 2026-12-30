@@ -1,6 +1,6 @@
 {
   "name": "@michemayer/vanilla-extract-styles",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "Basic styling for web components utilizing vanilla-extract",
   "author": {
     "name": "Miche Mayer",
@@ -25,6 +25,21 @@
       "types": "./dist/dts/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./config": {
+      "types": "./dist/dts/config.d.ts",
+      "default": "./dist/config.js"
+    },
+    "./default-config": {
+      "types": "./dist/dts/config.d.ts",
+      "default": "./dist/default-config.cjs"
+    },
+    "./vite": {
+      "types": "./dist/dts/vite.d.ts",
+      "default": "./dist/vite.cjs"
+    },
+    "./configuration": {
+      "types": "./dist/dts/types/configuration.d.ts"
+    },
     "./contracts/*.css": {
       "types": "./dist/dts/contracts/*.css.d.ts",
       "default": "./dist/contracts/*.css.js"
@@ -45,9 +60,25 @@
   "peerDependencies": {
     "@vanilla-extract/css": "^1.16.0",
     "@vanilla-extract/recipes": "^0.5.5",
-    "@vanilla-extract/sprinkles": "^1.6.3"
+    "@vanilla-extract/sprinkles": "^1.6.3",
+    "@vanilla-extract/vite-plugin": "^5.1.1",
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vanilla-extract/vite-plugin": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "@vanilla-extract/vite-plugin": "^5.1.1",
+    "vite": "^7.1.12"
   },
   "scripts": {
+    "test:vite": "node --test tests/vite.test.mjs && tsc --noEmit --strict --skipLibCheck --target ES2023 --module ESNext --moduleResolution bundler tests/types/vite.test.ts tests/types/default-colors.test.ts && tsc --noEmit -p tests/types/manual-tsconfig.json",
     "typecheck": "tsc --noEmit"
   }
 }

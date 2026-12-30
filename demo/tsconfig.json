@@ -11,6 +11,7 @@
         // Allow importing TypeScript files using their native extension (.ts(x)).
         "allowImportingTsExtensions": false,
         "esModuleInterop": true,
+        "types": ["node", "michemayer-vanilla-extract-styles-config"],
         // Skip typechecking libraries and .d.ts files
         "skipLibCheck": true,
         "jsx": "react-jsx"
